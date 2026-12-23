@@ -150,7 +150,7 @@ test('member page is German-first, training-first and versions every local style
   assert.match(html, /data-tab="statistics" role="tab"/);
   assert.doesNotMatch(html, /href="\/#training-league"|data-tab="settings"/);
   assert.match(html, /<details[^>]+id="seasonOneArchive"/);
-  for (const match of html.matchAll(/(?:src|href)="(\/[^"]+\.(?:css|js)[^"]*)"/g)) assert.match(match[1], /\?v=202609(?:12[b-d]?|14[de]?|15[a-z]?|17a?|18)$/);
+  for (const match of html.matchAll(/(?:src|href)="(\/[^"]+\.(?:css|js)[^"]*)"/g)) assert.match(match[1], /\?v=202609(?:12[b-d]?|14[de]?|15[a-z]?|17a?|18)$|\?v=20261224$/);
   assert.ok(html.includes('/league.css?v=20260915'));
   assert.ok(html.includes('/js/league-scoring.js?v=20260915c'));
   assert.ok(html.includes('/js/league-ui.js?v=20260915c'));

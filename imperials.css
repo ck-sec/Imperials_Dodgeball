@@ -387,6 +387,8 @@ p { text-wrap: pretty; }
   .nav-logo img { width: 56px; }
 }
 @media (max-width: 374px) {
+  .session h3 { font-size: 1.55rem; }
+  .prices h3 { font-size: 1.3rem; }
   .nav-logo span { display: none; }
 }
 @media (max-width: 560px) {
