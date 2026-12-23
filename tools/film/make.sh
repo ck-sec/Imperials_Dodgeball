@@ -2,7 +2,7 @@
 # Builds the homepage film from source: artwork, picture, sound, encode.
 #   ./make.sh <working folder>
 # Needs g++ 13+, Node with Playwright and sharp, Python 3 with numpy, scipy and pyoidn, and ffmpeg.
-# A full HD render takes about 80 minutes on 4 cores. It can be stopped and started again: finished frames are kept.
+# A full HD render takes about 100 minutes on 4 cores. It can be stopped and started again: finished frames are kept.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 work=${1:?usage: ./make.sh <working folder>}
@@ -14,7 +14,7 @@ g++ -std=c++20 -O3 -march=native -ffast-math -fno-finite-math-only "$here/rush.c
   "$oidn/libOpenImageDenoise.so.2" -Wl,-rpath,"$oidn" -Wl,-rpath-link,"$oidn" -lpthread
 
 node "$here/art.js" .
-./rush frames 0 325 frames --spp 14
+./rush frames 0 325 frames --spp 16
 ./rush grade 0 325 frames graded
 python3 "$here/sound.py" sound.raw
 

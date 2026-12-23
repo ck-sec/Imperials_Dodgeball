@@ -124,8 +124,12 @@ static Q conj(Q q) {
 
 struct Rng {
   uint64_t s;
-  explicit Rng(uint64_t k) : s(k * 0x9E3779B97F4A7C15ull + 0x632BE59BD9B4E019ull) {
-    next();
+  // The seed is hashed first: neighbouring pixels must not get related streams, or blurred edges show a dot pattern.
+  explicit Rng(uint64_t k) {
+    k += 0x9E3779B97F4A7C15ull;
+    k = (k ^ (k >> 30)) * 0xBF58476D1CE4E5B9ull;
+    k = (k ^ (k >> 27)) * 0x94D049BB133111EBull;
+    s = k ^ (k >> 31);
     next();
   }
   uint32_t next() {
@@ -830,6 +834,7 @@ static void render(const State &A, const State &B, const Opt &o, int seed, std::
         size_t i = size_t(y) * o.w + x;
         Rng g((uint64_t(seed) << 34) ^ (uint64_t(i) * 2654435761u));
         V c, a, n;
+        F l0 = g.u(), l1 = g.u();
         for (int s = 0; s < o.spp; s++) {
           F tm = (s + g.u()) / o.spp;
           Scene S;
@@ -849,7 +854,9 @@ static void render(const State &A, const State &B, const Opt &o, int seed, std::
           F px = ((x + g.u()) / o.w * 2 - 1) * th, py = (1 - (y + g.u()) / o.h * 2) * th * o.h / o.w;
           F foc = mix(A.cam.foc, B.cam.foc, tm);
           V fp = co + (f + r * px + u * py) * foc;
-          F lr = A.cam.ap * std::sqrt(g.u()), la = g.u() * 2 * PI;
+          // evenly spread lens points (R2 sequence), shifted at random for each pixel
+          F l2 = l0 + s * .7548777f, l3 = l1 + s * .5698403f;
+          F lr = A.cam.ap * std::sqrt(l2 - std::floor(l2)), la = (l3 - std::floor(l3)) * 2 * PI;
           V lo = co + r * (lr * std::cos(la)) + u * (lr * std::sin(la));
           V aa, an;
           V L = radiance(S, lo, norm(fp - lo), g, aa, an);
@@ -872,12 +879,22 @@ static void render(const State &A, const State &B, const Opt &o, int seed, std::
     th.emplace_back(work);
   for (auto &t : th)
     t.join();
+  // Clean the guide images first, so that their own noise does not end up in the picture.
+  for (auto [name, img] : {std::pair{"albedo", &alb}, std::pair{"normal", &nrm}}) {
+    OIDNFilter p = oidnNewFilter(dev, "RT");
+    oidnSetSharedFilterImage(p, name, img->data(), 3, o.w, o.h, 0, 0, 0);
+    oidnSetSharedFilterImage(p, "output", img->data(), 3, o.w, o.h, 0, 0, 0);
+    oidnCommitFilter(p);
+    oidnExecuteFilter(p);
+    oidnReleaseFilter(p);
+  }
   OIDNFilter f = oidnNewFilter(dev, "RT");
   oidnSetSharedFilterImage(f, "color", col.data(), 3, o.w, o.h, 0, 0, 0);
   oidnSetSharedFilterImage(f, "albedo", alb.data(), 3, o.w, o.h, 0, 0, 0);
   oidnSetSharedFilterImage(f, "normal", nrm.data(), 3, o.w, o.h, 0, 0, 0);
   oidnSetSharedFilterImage(f, "output", out.data(), 3, o.w, o.h, 0, 0, 0);
   oidnSetFilterBool(f, "hdr", true);
+  oidnSetFilterBool(f, "cleanAux", true);
   oidnCommitFilter(f);
   oidnExecuteFilter(f);
   oidnReleaseFilter(f);
