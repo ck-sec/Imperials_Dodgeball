@@ -77,14 +77,15 @@ test('public scripts comply with self-only CSP without executable inline handler
     for (const script of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
       if (/type="application\/ld\+json"/.test(script[1])) JSON.parse(script[2]);
       else {
-        assert.match(script[1], /src="\/js\/[^"]+\?v=(?:202609(?:12[b-d]?|14[de]|15[a-z]?)|20261105)"/, file);
+        assert.match(script[1], /src="\/js\/[^"]+\?v=(?:202609(?:12[b-d]?|14[de]|15[a-z]?)|20261105|20261224)"/, file);
         assert.equal(script[2].trim(), '', file);
       }
     }
     assert.doesNotMatch(html, /(?:href|src)="https:\/\/(?:fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.tailwindcss\.com)/);
     assert.match(html, /(?:href="\/fonts\/fonts\.css"|src:url\(\/fonts\/)/, file);
-    assert.match(html, /public-ui\.css\?v=20260912b"/);
-    assert.match(html, /site-lang\.js\?v=20260912b"/);
+    assert.match(html, /imperials\.css\?v=20261224"/, file);
+    assert.doesNotMatch(html, /\/(?:site|public-ui|club-content|league-video)\.css/, file);
+    assert.match(html, /site-lang\.js\?v=20261224"/, file);
   }
   assert.doesNotMatch(read('dodgeball-wien.html'), /<iframe\b|site-cookies\.js/);
   assert.doesNotMatch(read('index.html'), /cookieBanner|site-cookies\.js/);
@@ -158,7 +159,7 @@ test('public navigation says Login and Contact us without rewriting membership p
 
 test('homepage keeps focused offers, progressive FAQ detail and one permanent Hall of Fame entry', () => {
   const home = read('index.html');
-  assert.equal((home.match(/class="league-card reveal/g) || []).length, 3);
+  assert.equal((home.match(/<article class="session">/g) || []).length, 4);
   assert.doesNotMatch(home, /id="why"|about-stat-row/);
   assert.equal((home.match(/class="public-faq-more"/g) || []).length, 2);
   assert.equal((home.match(/id="publicLeague"/g) || []).length, 1);
@@ -171,20 +172,19 @@ test('homepage keeps focused offers, progressive FAQ detail and one permanent Ha
   assert.doesNotMatch(home, /by random draw|per Losverfahren/);
 });
 
-test('offer cards have a narrow-screen single-column override after existing site CSS', () => {
-  const css = read('public-ui.css');
-  assert.match(css, /@media \(max-width: 600px\) \{\s*\.league-cards \{ grid-template-columns: minmax\(0, 1fr\); \}/);
-  assert.ok(read('index.html').indexOf('/public-ui.css') > read('index.html').indexOf('/site.css'));
-  assert.match(css, /\.site-language button \{[\s\S]*?min-height: 44px/);
+test('timetable stacks on phones and language buttons keep a 44px touch target', () => {
+  const css = read('imperials.css');
+  const phone = css.slice(css.indexOf('@media (max-width: 760px)'));
+  assert.match(phone, /\.session \{ grid-template-columns: 4\.4rem minmax\(0, 1fr\);/);
+  assert.match(css, /\.site-language button \{[^}]*min-height: 44px/);
 });
 
-test('public header reserves group gaps instead of shrinking the logo into navigation', () => {
-  const css = read('public-ui.css');
-  assert.match(css, /#navbar \{ gap: 1rem; \}/);
+test('public header never shrinks the logo and collapses into a menu before it runs out of room', () => {
+  const css = read('imperials.css');
   assert.match(css, /#navbar > \* \{ flex-shrink: 0; \}/);
-  assert.match(css, /#navbar \.nav-asko img \{ width: 64px; height: auto; \}/);
-  assert.match(css, /@media \(max-width: 1280px\) \{[\s\S]*?#navbar \.nav-logo span \{ display: none; \}/);
-  assert.match(css, /@media \(max-width: 900px\) \{[\s\S]*?#navbar \.nav-toggle \{ display: flex;/);
+  assert.match(css, /@media \(max-width: 1180px\) \{\s*\.nav-logo span \{ display: none; \}/);
+  assert.match(css, /@media \(max-width: 960px\) \{[\s\S]*?\.nav-toggle \{ display: flex; \}/);
+  assert.match(read('js/site-ui.js'), /window\.innerWidth > 960/, 'menu closes at the same width');
 });
 
 test('public offers use factual prices without expired 2026 promotions', () => {
@@ -348,7 +348,45 @@ test('league intro video is lazy, muted, captioned and self-hosted', () => {
   for (const file of ['video/imperials-intro.webm', 'video/imperials-intro.mp4', 'video/imperials-intro-poster.jpg']) {
     assert.ok(fs.statSync(path.join(root, file)).size < 5 * 1024 * 1024, file + ' stays under 5 MB');
   }
-  assert.match(home, /league-video\.css\?v=20261105"/);
   assert.match(home, /\/js\/league-video\.js\?v=20261105" defer/);
   assert.match(read('js/league-video.js'), /prefers-reduced-motion: reduce/);
+});
+
+async function nextTraining(now, lang = 'de') {
+  const fields = { label: element(), when: element(), note: element() };
+  const RealDate = Date;
+  class FixedDate extends RealDate { constructor(...args) { if (args.length) super(...args); else super(now); } }
+  const context = vm.createContext({
+    document: {
+      querySelector: () => ({ querySelector: selector => fields[selector.match(/next-(\w+)/)[1]] }),
+      addEventListener() {}
+    },
+    window: { SiteLanguage: { get: () => lang } },
+    fetch: async () => ({ ok: true, json: async () => JSON.parse(read('data/season-2-calendar.json')) }),
+    Date: FixedDate, Intl, console
+  });
+  vm.runInContext(read('js/site-sessions.js'), context);
+  await new Promise(resolve => setImmediate(resolve));
+  return [fields.label.textContent, fields.when.textContent, fields.note.textContent];
+}
+
+test('next training skips the Christmas holidays and names the reason', async () => {
+  assert.deepEqual(await nextTraining('2026-12-24T09:00:00Z'), ['Nächstes Training', 'Donnerstag, 7. Jänner, 18:00 Uhr',
+    'Social League, Volksschule in der Krieau. Bis 6. Jänner ist Pause wegen der Weihnachtsferien.']);
+  assert.deepEqual(await nextTraining('2026-12-24T09:00:00Z', 'en'), ['Next training', 'Thursday 7 January, 18:00',
+    'Social League, Volksschule in der Krieau. No training until 6 January because of the Christmas holidays.']);
+});
+
+test('next training follows the Vienna clock during and after a session', async () => {
+  // Friday 9 April 2027, summer time: 15:30 UTC is 17:30 in Vienna.
+  assert.deepEqual((await nextTraining('2027-04-09T15:30:00Z')).slice(0, 2), ['Gerade ist Training', 'Freitag, 9. April, 17:00 Uhr']);
+  assert.deepEqual((await nextTraining('2027-04-09T17:00:00Z')).slice(0, 2), ['Gerade ist Training', 'Freitag, 9. April, 19:00 Uhr']);
+  assert.deepEqual((await nextTraining('2027-04-09T19:00:00Z')).slice(0, 2), ['Nächstes Training', 'Montag, 12. April, 19:00 Uhr']);
+});
+
+test('next training explains a single public holiday and keeps the season note after the season', async () => {
+  // 6 May 2027 is Ascension Day, a Thursday.
+  assert.deepEqual(await nextTraining('2027-05-06T10:00:00Z'), ['Nächstes Training', 'Freitag, 7. Mai, 17:00 Uhr',
+    'Jugendtraining, Am Kaisermühlendamm 2. Am 6. Mai ist kein Training (Feiertag).']);
+  assert.deepEqual(await nextTraining('2027-07-10T10:00:00Z'), ['', '', '']);
 });
