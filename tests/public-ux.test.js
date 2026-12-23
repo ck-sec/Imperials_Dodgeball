@@ -337,11 +337,11 @@ test('league intro video is lazy, muted, captioned and self-hosted', () => {
   const block = home.match(/<figure class="league-video[\s\S]*?<\/figure>/);
   assert.ok(block, 'league video block present');
   const html = block[0];
-  assert.match(html, /<video[^>]*\bmuted\b[^>]*\bplaysinline\b[^>]*preload="none"[^>]*poster="\/video\/imperials-intro-poster\.jpg"/);
+  assert.match(html, /<video[^>]*\bmuted\b[^>]*\bplaysinline\b[^>]*preload="none"[^>]*poster="\/video\/imperials-intro-poster\.jpg\?v=20261224"/);
   assert.doesNotMatch(html, /\bautoplay\b/);
   assert.doesNotMatch(html, /<source[^>]*\ssrc=/, 'sources load lazily via data-src');
-  assert.match(html, /data-src="\/video\/imperials-intro\.webm" type="video\/webm"/);
-  assert.match(html, /data-src="\/video\/imperials-intro\.mp4" type="video\/mp4"/);
+  assert.match(html, /data-src="\/video\/imperials-intro\.webm\?v=20261224" type="video\/webm"/);
+  assert.match(html, /data-src="\/video\/imperials-intro\.mp4\?v=20261224" type="video\/mp4"/);
   assert.match(html, /data-video-pause[^>]*aria-label="[^"]+"[^>]*data-en-aria-label="Pause video"/);
   assert.match(html, /data-video-sound[^>]*aria-label="[^"]+"[^>]*data-en-aria-label="Sound"/);
   assert.match(html, /<video[^>]*data-en-aria-label="[^"]+"/);
