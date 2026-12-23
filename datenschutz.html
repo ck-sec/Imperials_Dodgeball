@@ -10,342 +10,48 @@
   <title>Datenschutz — Vienna Imperials</title>
   <meta name="description" content="Datenschutzerklärung der Vienna Imperials: Informationen zur Verarbeitung personenbezogener Daten, eingesetzten Diensten und Ihren Rechten." />
   <link rel="canonical" href="https://www.imperialsdodgeball.com/datenschutz.html" />
+  <link rel="preload" href="/fonts/JTUSjIg69CK48gW7PXoo9Wlhyw.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/fonts.css" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #0C1B3A;
-      color: #F4F7FF;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #0C1B3A; }
-    ::-webkit-scrollbar-thumb { background: #D4961A; border-radius: 3px; }
-
-    /* Navigation */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(12, 27, 58, 0.97);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(53, 103, 192, 0.22);
-      padding: 0 2rem;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .nav-logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.6rem;
-      letter-spacing: 0.08em;
-      color: #F4F7FF;
-      text-decoration: none;
-    }
-    .nav-logo span { color: #D4961A; }
-    .nav-back {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(244, 247, 255, 0.6);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-back:hover { color: #D4961A; }
-
-    /* Page container */
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 4rem 2rem 6rem;
-    }
-
-    /* Page heading */
-    .page-eyebrow {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #D4961A;
-      margin-bottom: 0.75rem;
-    }
-    .page-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3rem, 8vw, 5rem);
-      letter-spacing: 0.04em;
-      line-height: 0.95;
-      color: #F4F7FF;
-      margin-bottom: 0.5rem;
-    }
-    .page-subtitle {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 400;
-      font-size: 1.05rem;
-      color: rgba(244, 247, 255, 0.5);
-      margin-bottom: 3rem;
-    }
-    .gold-bar {
-      width: 60px;
-      height: 3px;
-      background: linear-gradient(90deg, #D4961A, #F0B830);
-      border-radius: 2px;
-      margin-bottom: 3rem;
-    }
-
-    /* Sections */
-    .section {
-      margin-bottom: 2rem;
-      background: rgba(26, 61, 143, 0.12);
-      border: 1px solid rgba(53, 103, 192, 0.22);
-      border-radius: 12px;
-      padding: 2rem;
-    }
-    .section-label {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #D4961A;
-      margin-bottom: 0.4rem;
-    }
-    .section-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.75rem;
-      letter-spacing: 0.04em;
-      color: #F4F7FF;
-      margin-bottom: 1.5rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid rgba(53, 103, 192, 0.22);
-    }
-
-    /* Language blocks */
-    .lang-de {
-      margin-bottom: 1.25rem;
-    }
-    .lang-en {
-      background: rgba(12, 27, 58, 0.4);
-      border-left: 2px solid rgba(212, 150, 26, 0.3);
-      padding: 0.75rem 1rem;
-      border-radius: 0 6px 6px 0;
-      margin-bottom: 1.5rem;
-    }
-    .lang-tag {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 0.35rem;
-    }
-    .lang-tag.de { color: #D4961A; }
-    .lang-tag.en { color: rgba(212, 150, 26, 0.5); }
-    .lang-de p, .lang-en p {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      line-height: 1.7;
-    }
-    .lang-de p { color: rgba(244, 247, 255, 0.75); }
-    .lang-en p { color: rgba(244, 247, 255, 0.45); }
-
-    /* Sub-headings */
-    .sub-heading {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(244, 247, 255, 0.7);
-      margin: 1.5rem 0 0.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid rgba(53, 103, 192, 0.15);
-    }
-    .sub-heading:first-of-type {
-      margin-top: 0;
-      padding-top: 0;
-      border-top: none;
-    }
-
-    /* Data list */
-    .data-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .data-list li {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.9rem;
-      color: rgba(244, 247, 255, 0.65);
-      line-height: 1.65;
-      padding: 0.45rem 0 0.45rem 1.25rem;
-      border-bottom: 1px solid rgba(53, 103, 192, 0.12);
-      position: relative;
-    }
-    .data-list li:last-child { border-bottom: none; }
-    .data-list li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.85rem;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #D4961A;
-    }
-    .data-list li strong {
-      color: #F4F7FF;
-      font-weight: 600;
-    }
-
-    /* Table */
-    .info-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.88rem;
-    }
-    .info-table thead tr {
-      border-bottom: 1px solid rgba(212, 150, 26, 0.3);
-    }
-    .info-table thead th {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #D4961A;
-      text-align: left;
-      padding: 0 0.75rem 0.6rem 0;
-    }
-    .info-table tbody tr {
-      border-bottom: 1px solid rgba(53, 103, 192, 0.15);
-    }
-    .info-table tbody tr:last-child { border-bottom: none; }
-    .info-table tbody td {
-      color: rgba(244, 247, 255, 0.65);
-      padding: 0.6rem 0.75rem 0.6rem 0;
-      vertical-align: top;
-      line-height: 1.55;
-    }
-    .info-table tbody td:first-child { color: #F4F7FF; font-weight: 500; }
-    .info-table a { color: #D4961A; text-decoration: none; }
-    .info-table a:hover { text-decoration: underline; }
-
-    /* Rights grid */
-    .rights-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-    }
-    .right-item {
-      background: rgba(12, 27, 58, 0.5);
-      border: 1px solid rgba(53, 103, 192, 0.2);
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-    }
-    .right-item .right-name {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #F4F7FF;
-      margin-bottom: 0.2rem;
-    }
-    .right-item .right-name-en {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.75rem;
-      color: rgba(244, 247, 255, 0.55);
-      margin-bottom: 0.5rem;
-    }
-    .right-item p {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.8rem;
-      color: rgba(244, 247, 255, 0.5);
-      line-height: 1.55;
-    }
-
-    /* Highlight box */
-    .highlight-box {
-      background: rgba(212, 150, 26, 0.07);
-      border: 1px solid rgba(212, 150, 26, 0.2);
-      border-radius: 8px;
-      padding: 1rem 1.25rem;
-      margin-top: 1.25rem;
-    }
-    .highlight-box p {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.875rem;
-      color: rgba(244, 247, 255, 0.6);
-      line-height: 1.65;
-    }
-    .highlight-box a { color: #D4961A; text-decoration: none; }
-    .highlight-box a:hover { text-decoration: underline; }
-
-    /* Last updated */
-    .last-updated {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(244, 247, 255, 0.3);
-      margin-bottom: 2.5rem;
-    }
-
-    /* Footer */
-    .page-footer {
-      margin-top: 4rem;
-      padding-top: 2rem;
-      border-top: 1px solid rgba(53, 103, 192, 0.22);
-      text-align: center;
-    }
-    .page-footer p {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.78rem;
-      color: rgba(244, 247, 255, 0.5);
-      line-height: 1.8;
-    }
-    .page-footer a {
-      color: rgba(244, 247, 255, 0.6);
-      text-decoration: none;
-    }
-    .page-footer a:hover { color: #D4961A; }
-
-    @media (max-width: 600px) {
-      .container { padding: 2.5rem 1.25rem 4rem; }
-      .rights-grid { grid-template-columns: 1fr; }
-      .nav-back { font-size: 0.75rem; }
-    }
-  </style>
-  <link rel="stylesheet" href="/public-ui.css?v=20260912b" />
-  <script src="/js/site-language.js?v=20260912" defer></script>
-  <script src="/js/site-lang.js?v=20260912b" defer></script>
+  <link rel="stylesheet" href="/imperials.css?v=20261224" />
 </head>
 <body>
+  <a href="#main" class="public-skip" data-en="Skip to content">Zum Inhalt springen</a>
+  <div id="progress-bar" style="width:0%"></div>
 
-  <nav class="nav">
-    <a href="/" class="nav-logo">Vienna <span>Imperials</span></a>
-    <a href="/" class="nav-back">&#8592; Zurück / Back to Main Site</a>
+  <nav id="navbar" aria-label="Hauptnavigation" data-en-aria-label="Main navigation">
+    <a href="/" class="nav-logo">
+      <img src="/img/crest-160.webp" alt="" width="160" height="100" />
+      <span>Vienna Imperials</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/#league" data-en="Training">Training</a></li>
+      <li><a href="/#how" data-en="Rules">Regeln</a></li>
+      <li><a href="/#training-league" data-en="Social League">Social League</a></li>
+      <li><a href="/jugendtraining-wien" data-en="Youth">Jugend</a></li>
+      <li><a href="/#about" data-en="About">Über uns</a></li>
+      <li><a href="/#faq">FAQ</a></li>
+      <li><a href="/member" data-en="Login">Login</a></li>
+      <li><a href="/#cta" class="nav-cta" data-en="Contact us">Kontaktiere uns</a></li>
+    </ul>
     <div class="site-language" role="group" aria-label="Sprache / Language">
       <button type="button" data-site-language="de" aria-pressed="true" lang="de">DE</button>
       <button type="button" data-site-language="en" aria-pressed="false" lang="en">EN</button>
     </div>
+    <a href="https://www.askoe.at" target="_blank" rel="noopener" class="nav-asko" aria-label="ASKÖ">
+      <img src="/asko-logo-64.webp" alt="ASKÖ" width="128" height="36" />
+    </a>
+    <button class="nav-toggle" aria-label="Menü öffnen oder schließen" data-en-aria-label="Open or close menu" aria-expanded="false" id="navToggleBtn">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
 
-  <div class="container">
-
+  <main id="main" class="band">
+  <div class="wrap">
+  <div class="legal">
     <p class="page-eyebrow">Datenschutzerklärung · Privacy Policy</p>
     <h1 class="page-title">Datenschutz</h1>
     <p class="page-subtitle">Gemäß DSGVO / EU 2016/679 &nbsp;·&nbsp; Pursuant to GDPR / EU 2016/679</p>
-    <div class="gold-bar"></div>
 
     <p class="last-updated">Stand / Last Updated: 12. September / 12 September 2026</p>
 
@@ -363,10 +69,10 @@
         <p>The entity responsible for the processing of personal data on this website is:</p>
       </div>
 
-      <ul class="data-list" style="margin-top:0.5rem;">
+      <ul class="data-list">
         <li><strong>Organisation:</strong> Vienna Imperials Dodgeball Club</li>
         <li><strong>Verantwortliche Person / Contact Person:</strong> Christoph Kopka</li>
-        <li><strong>E-Mail:</strong> <a href="mailto:imperialsdodgeball@gmail.com" style="color:#D4961A;">imperialsdodgeball@gmail.com</a></li>
+        <li><strong>E-Mail:</strong> <a href="mailto:imperialsdodgeball@gmail.com">imperialsdodgeball@gmail.com</a></li>
         <li><strong>Adresse / Address:</strong> Berchtoldgasse 8/21, 1220 Wien, Österreich</li>
       </ul>
     </div>
@@ -381,14 +87,14 @@
       <div class="lang-de">
         <p class="lang-tag de">Deutsch</p>
         <p>
-          Für administrative Funktionen wird ein Sitzungstoken im <code style="background:rgba(53,103,192,0.2);padding:1px 5px;border-radius:3px;font-size:0.85em;">sessionStorage</code>
+          Für administrative Funktionen wird ein Sitzungstoken im <code>sessionStorage</code>
           des Browsers gespeichert. Dieses Token wird ausschließlich lokal im Browser gehalten, nicht an Dritte übermittelt und nach dem Schließen des Browser-Tabs automatisch gelöscht.
         </p>
       </div>
       <div class="lang-en">
         <p class="lang-tag en">English</p>
         <p>
-          For administrative functions, a session token is stored in the browser's <code style="background:rgba(53,103,192,0.2);padding:1px 5px;border-radius:3px;font-size:0.85em;">sessionStorage</code>.
+          For administrative functions, a session token is stored in the browser's <code>sessionStorage</code>.
           This token is kept exclusively in the local browser, not transmitted to third parties, and is automatically deleted when the browser tab is closed.
         </p>
       </div>
@@ -502,15 +208,16 @@
       <p class="section-label">Art. 13 Abs. 1 lit. e DSGVO</p>
       <h2 class="section-title">Drittanbieter · Third-Party Services</h2>
 
-      <div class="lang-de" style="margin-bottom:1.25rem;">
+      <div class="lang-de">
         <p class="lang-tag de">Deutsch</p>
         <p>Diese Website nutzt folgende externe Dienste:</p>
       </div>
-      <div class="lang-en" style="margin-bottom:1.5rem;">
+      <div class="lang-en">
         <p class="lang-tag en">English</p>
         <p>This website uses the following external services:</p>
       </div>
 
+      <div class="table-scroll">
       <table class="info-table">
         <thead>
           <tr>
@@ -524,8 +231,7 @@
           <tr>
             <td>Lokale Schriftarten / Local fonts</td>
             <td>
-              Schriftarten (Bebas Neue, Barlow Condensed, Inter).<br>
-              <span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">Web fonts for typography.</span>
+              Schriftarten (Bebas Neue, Barlow Condensed, Barlow, Inter).<span class="td-en">Web fonts for typography.</span>
             </td>
             <td>Vienna Imperials</td>
             <td>Vom eigenen Webserver geladen. / Loaded from our own web server.</td>
@@ -533,36 +239,34 @@
           <tr>
             <td>Vercel</td>
             <td>
-              Website-Hosting und Serverless Functions.<br>
-              <span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">Website hosting and serverless functions.</span>
+              Website-Hosting und Serverless Functions.<span class="td-en">Website hosting and serverless functions.</span>
             </td>
-            <td>Vercel Inc.<br><span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">vercel.com</span></td>
+            <td>Vercel Inc.<span class="td-en">vercel.com</span></td>
             <td><a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">Vercel Privacy Policy</a></td>
           </tr>
           <tr>
             <td>Neon</td>
             <td>
-              PostgreSQL-Datenbank für Mitglieder- und Rankingdaten.<br>
-              <span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">PostgreSQL database for member and ranking data.</span>
+              PostgreSQL-Datenbank für Mitglieder- und Rankingdaten.<span class="td-en">PostgreSQL database for member and ranking data.</span>
             </td>
-            <td>Neon Inc.<br><span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">neon.tech</span></td>
+            <td>Neon Inc.<span class="td-en">neon.tech</span></td>
             <td><a href="https://neon.tech/privacy" target="_blank" rel="noopener">Neon Privacy Policy</a></td>
           </tr>
           <tr>
             <td>Instagram</td>
             <td>
-              Verlinktes Profil (externe Website, kein eingebetteter Inhalt).<br>
-              <span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">Linked profile (external site, no embedded content).</span>
+              Verlinktes Profil (externe Website, kein eingebetteter Inhalt).<span class="td-en">Linked profile (external site, no embedded content).</span>
             </td>
-            <td>Meta Platforms Inc.<br><span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">instagram.com</span></td>
+            <td>Meta Platforms Inc.<span class="td-en">instagram.com</span></td>
             <td><a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener">Instagram Privacy Policy</a></td>
           </tr>
         </tbody>
       </table>
+      </div>
 
-      <div class="highlight-box" style="margin-top:1.5rem;">
+      <div class="highlight-box">
         <p>
-          <strong style="color:#D4961A;">Hinweis / Note:</strong>
+          <strong>Hinweis / Note:</strong>
           Schriftarten und Stylesheets werden lokal bereitgestellt; dafür ist keine Verbindung zu Google Fonts oder einem externen CSS-CDN nötig.
           Karten und Social-Media-Profile werden nur verlinkt. Erst beim Öffnen eines externen Links wird dessen Website aufgerufen. &nbsp;
           Fonts and stylesheets are self-hosted, without Google Fonts or an external CSS CDN.
@@ -589,7 +293,8 @@
         </p>
       </div>
 
-      <table class="info-table" style="margin-top:1rem;">
+      <div class="table-scroll">
+      <table class="info-table">
         <thead>
           <tr>
             <th>Name</th>
@@ -600,55 +305,48 @@
         </thead>
         <tbody>
           <tr>
-            <td><code style="font-size:0.82em;">vi_site_language</code></td>
-            <td>localStorage<br><span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">First-party</span></td>
+            <td><code>vi_site_language</code></td>
+            <td>localStorage<span class="td-en">First-party</span></td>
             <td>
-              Speichert die gewählte Sprache (Deutsch oder Englisch).<br>
-              <span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">Stores your chosen language (German or English).</span>
+              Speichert die gewählte Sprache (Deutsch oder Englisch).<span class="td-en">Stores your chosen language (German or English).</span>
             </td>
             <td>
-              Dauerhaft bis zur Löschung.<br>
-              <span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">Persistent until cleared.</span>
+              Dauerhaft bis zur Löschung.<span class="td-en">Persistent until cleared.</span>
             </td>
           </tr>
           <tr>
-            <td><code style="font-size:0.82em;">vi_admin_token</code></td>
-            <td>sessionStorage<br><span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">First-party</span></td>
+            <td><code>vi_admin_token</code></td>
+            <td>sessionStorage<span class="td-en">First-party</span></td>
             <td>
-              Speichert das Admin-Authentifizierungstoken.<br>
-              <span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">Stores the admin authentication token.</span>
+              Speichert das Admin-Authentifizierungstoken.<span class="td-en">Stores the admin authentication token.</span>
             </td>
             <td>
-              Bis Tab geschlossen.<br>
-              <span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">Until tab closed.</span>
+              Bis Tab geschlossen.<span class="td-en">Until tab closed.</span>
             </td>
           </tr>
           <tr>
-            <td><code style="font-size:0.82em;">access_token</code></td>
-            <td>HttpOnly Cookie<br><span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">First-party</span></td>
+            <td><code>access_token</code></td>
+            <td>HttpOnly Cookie<span class="td-en">First-party</span></td>
             <td>
-              Authentifizierungstoken für Mitgliederkonto.<br>
-              <span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">Authentication token for member account.</span>
+              Authentifizierungstoken für Mitgliederkonto.<span class="td-en">Authentication token for member account.</span>
             </td>
             <td>
-              15 Minuten.<br>
-              <span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">15 minutes.</span>
+              15 Minuten.<span class="td-en">15 minutes.</span>
             </td>
           </tr>
           <tr>
-            <td><code style="font-size:0.82em;">refresh_token</code></td>
-            <td>HttpOnly Cookie<br><span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">First-party</span></td>
+            <td><code>refresh_token</code></td>
+            <td>HttpOnly Cookie<span class="td-en">First-party</span></td>
             <td>
-              Erneuerungstoken für Mitgliederkonto.<br>
-              <span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">Refresh token for member account.</span>
+              Erneuerungstoken für Mitgliederkonto.<span class="td-en">Refresh token for member account.</span>
             </td>
             <td>
-              7 Tage.<br>
-              <span style="font-size:0.8rem;color:rgba(244,247,255,0.55);">7 days.</span>
+              7 Tage.<span class="td-en">7 days.</span>
             </td>
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
 
     <!-- 5. Betroffenenrechte -->
@@ -656,11 +354,11 @@
       <p class="section-label">Art. 15–22 DSGVO</p>
       <h2 class="section-title">Ihre Rechte · Your Rights</h2>
 
-      <div class="lang-de" style="margin-bottom:1.25rem;">
+      <div class="lang-de">
         <p class="lang-tag de">Deutsch</p>
         <p>Gemäß DSGVO stehen Ihnen folgende Rechte zu:</p>
       </div>
-      <div class="lang-en" style="margin-bottom:1.5rem;">
+      <div class="lang-en">
         <p class="lang-tag en">English</p>
         <p>Under the GDPR, you have the following rights:</p>
       </div>
@@ -705,7 +403,7 @@
 
       <div class="highlight-box">
         <p>
-          <strong style="color:#D4961A;">Anfragen / Requests:</strong>
+          <strong>Anfragen / Requests:</strong>
           Zur Ausübung Ihrer Rechte wenden Sie sich bitte an
           <a href="mailto:imperialsdodgeball@gmail.com">imperialsdodgeball@gmail.com</a>.
           Sie haben außerdem das Recht, Beschwerde bei der österreichischen Datenschutzbehörde einzulegen:
@@ -730,7 +428,7 @@
         <p>Personal data is stored only for as long as necessary for the respective purposes:</p>
       </div>
 
-      <ul class="data-list" style="margin-top:0.75rem;">
+      <ul class="data-list">
         <li>
           <strong>Kontaktformular-Einreichungen / Contact form submissions:</strong>
           12 Monate nach Eingang / 12 months after receipt
@@ -767,6 +465,7 @@
       <p class="section-label">Art. 6 DSGVO</p>
       <h2 class="section-title">Rechtsgrundlagen · Legal Basis</h2>
 
+      <div class="table-scroll">
       <table class="info-table">
         <thead>
           <tr>
@@ -805,6 +504,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
 
     <!-- Datenübermittlung in Drittländer -->
@@ -852,34 +552,54 @@
       <div class="bilingual-block">
         <p class="lang-tag de">Deutsch</p>
         <p><strong>Transaktions-E-Mails:</strong> Bei Anmeldung über unser Website-Formular senden wir eine Bestätigungs-E-Mail. Rechtsgrundlage: Durchführung vorvertraglicher Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO).</p>
-        <p style="margin-top:0.5rem;"><strong>Training-Erinnerungen:</strong> Mitglieder erhalten automatische E-Mail-Erinnerungen vor Trainingseinheiten. Rechtsgrundlage: Berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO) — die Benachrichtigung dient der Vereinsorganisation. Mitglieder können diese Benachrichtigungen im Dashboard deaktivieren.</p>
-        <p style="margin-top:0.5rem;"><strong>Auftragsverarbeiter:</strong> Für den E-Mail-Versand nutzen wir Resend (Resend, Inc., USA). Ein Auftragsverarbeitungsvertrag (AVV) liegt vor. Daten werden nur zur E-Mail-Zustellung verarbeitet.</p>
-        <p style="margin-top:0.5rem;"><strong>Protokollierung:</strong> Gesendete E-Mails werden für die Nachweisführung (Rechenschaftspflicht gem. Art. 5 Abs. 2 DSGVO) protokolliert. Die Aufbewahrungsfrist beträgt 3 Jahre.</p>
+        <p><strong>Training-Erinnerungen:</strong> Mitglieder erhalten automatische E-Mail-Erinnerungen vor Trainingseinheiten. Rechtsgrundlage: Berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO) — die Benachrichtigung dient der Vereinsorganisation. Mitglieder können diese Benachrichtigungen im Dashboard deaktivieren.</p>
+        <p><strong>Auftragsverarbeiter:</strong> Für den E-Mail-Versand nutzen wir Resend (Resend, Inc., USA). Ein Auftragsverarbeitungsvertrag (AVV) liegt vor. Daten werden nur zur E-Mail-Zustellung verarbeitet.</p>
+        <p><strong>Protokollierung:</strong> Gesendete E-Mails werden für die Nachweisführung (Rechenschaftspflicht gem. Art. 5 Abs. 2 DSGVO) protokolliert. Die Aufbewahrungsfrist beträgt 3 Jahre.</p>
       </div>
 
       <div class="bilingual-block">
         <p class="lang-tag en">English</p>
         <p><strong>Transactional Emails:</strong> When you sign up through our website form, we send a confirmation email. Legal basis: pre-contractual measures (Art. 6(1)(b) GDPR).</p>
-        <p style="margin-top:0.5rem;"><strong>Training Reminders:</strong> Members receive automatic email reminders before training sessions. Legal basis: legitimate interest (Art. 6(1)(f) GDPR) — notifications serve club organizational purposes. Members can disable these notifications in their dashboard.</p>
-        <p style="margin-top:0.5rem;"><strong>Data Processor:</strong> We use Resend (Resend, Inc., USA) for email delivery. A Data Processing Agreement (DPA) is in place. Data is processed solely for email delivery.</p>
-        <p style="margin-top:0.5rem;"><strong>Logging:</strong> Sent emails are logged for accountability purposes (Art. 5(2) GDPR). Retention period: 3 years.</p>
+        <p><strong>Training Reminders:</strong> Members receive automatic email reminders before training sessions. Legal basis: legitimate interest (Art. 6(1)(f) GDPR) — notifications serve club organizational purposes. Members can disable these notifications in their dashboard.</p>
+        <p><strong>Data Processor:</strong> We use Resend (Resend, Inc., USA) for email delivery. A Data Processing Agreement (DPA) is in place. Data is processed solely for email delivery.</p>
+        <p><strong>Logging:</strong> Sent emails are logged for accountability purposes (Art. 5(2) GDPR). Retention period: 3 years.</p>
       </div>
     </div>
-
-    <!-- Page footer -->
-    <div class="page-footer">
-      <p>
-        <a href="/">Vienna Imperials</a> &nbsp;&middot;&nbsp;
-        <a href="/#league">Angebot</a> &nbsp;&middot;&nbsp;
-        <a href="/#faq">FAQ</a> &nbsp;&middot;&nbsp;
-        <a href="/member" data-en="Login">Login</a> &nbsp;&middot;&nbsp;
-        <a href="/impressum.html">Impressum</a> &nbsp;&middot;&nbsp;
-        <a href="/datenschutz.html">Datenschutz</a>
-      </p>
-      <p style="margin-top:0.4rem;">&copy; 2026 Vienna Imperials. Alle Rechte vorbehalten.</p>
-    </div>
-
   </div>
+  </div>
+  </main>
 
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="/img/crest-480.webp" alt="" loading="lazy" width="480" height="300" />
+          <div>
+            <strong>Vienna Imperials</strong>
+            <span data-en="Vienna's first foam dodgeball club">Wiens erster Foam-Dodgeball-Verein</span>
+          </div>
+        </div>
+        <ul class="footer-links">
+          <li><a href="/#league" data-en="Training">Training</a></li>
+          <li><a href="/dodgeball-wien">Dodgeball Wien</a></li>
+          <li><a href="/jugendtraining-wien" data-en="Youth training">Jugendtraining</a></li>
+          <li><a href="/#partners" data-en="Become a partner">Partner werden</a></li>
+          <li><a href="/#cta" data-en="Contact us">Kontaktiere uns</a></li>
+          <li><a href="https://www.instagram.com/imperialsdodgeball/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="/member" data-en="Login">Login</a></li>
+          <li><a href="/impressum.html" data-en="Legal notice">Impressum</a></li>
+          <li><a href="/datenschutz.html" data-en="Privacy">Datenschutz</a></li>
+        </ul>
+      </div>
+      <div class="footer-copy">
+        <p data-en="© 2026 Vienna Imperials. All rights reserved.">&copy; 2026 Vienna Imperials. Alle Rechte vorbehalten.</p>
+        <p data-en="Vienna, Austria">Wien, Österreich</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/site-language.js?v=20260912" defer></script>
+  <script src="/js/site-lang.js?v=20261224" defer></script>
+  <script src="/js/site-ui.js?v=20261224" defer></script>
 </body>
 </html>

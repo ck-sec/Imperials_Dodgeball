@@ -77,5 +77,5 @@ document.addEventListener('keydown', event => {
   }
 });
 window.addEventListener('resize', () => {
-  if (window.innerWidth > 900) closeMenu();
+  if (window.innerWidth > 960) closeMenu();
 });

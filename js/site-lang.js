@@ -14,7 +14,7 @@
       if (!originals.has(element)) originals.set(element, element.textContent);
       element.textContent = lang === 'en' ? element.dataset.en : originals.get(element);
     });
-    ['placeholder', 'aria-label'].forEach(function (attribute) {
+    ['placeholder', 'aria-label', 'alt'].forEach(function (attribute) {
       document.querySelectorAll('[data-en-' + attribute + ']').forEach(function (element) {
         if (!originalAttributes.has(element)) originalAttributes.set(element, {});
         const saved = originalAttributes.get(element);
