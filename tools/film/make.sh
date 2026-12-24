@@ -2,7 +2,7 @@
 # Builds the homepage film from source: artwork, picture, sound, encode.
 #   ./make.sh <working folder>
 # Needs g++ 13+, Node with Playwright and sharp, Python 3 with numpy, scipy and pyoidn, and ffmpeg.
-# A full HD render takes about 100 minutes on 4 cores. It can be stopped and started again: finished frames are kept.
+# A full HD render takes about two hours on 4 cores. It can be stopped and started again: finished frames are kept.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 work=${1:?usage: ./make.sh <working folder>}
@@ -23,9 +23,9 @@ sound=(-f s16le -ar 48000 -ac 2 -i sound.raw)
 colour=(-vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709)
 ffmpeg -y "${picture[@]}" "${sound[@]}" "${colour[@]}" -c:v libx264 -preset veryslow -crf 21 -profile:v high -g 48 \
   -c:a aac -b:a 128k -movflags +faststart "$site/video/imperials-intro.mp4"
-ffmpeg -y "${picture[@]}" "${sound[@]}" "${colour[@]}" -c:v libvpx-vp9 -b:v 0 -crf 32 -row-mt 1 -g 96 \
+ffmpeg -y "${picture[@]}" "${sound[@]}" "${colour[@]}" -c:v libvpx-vp9 -b:v 0 -crf 23 -row-mt 1 -tile-columns 2 -g 96 \
   -c:a libopus -b:a 96k "$site/video/imperials-intro.webm"
-ffmpeg -y -i graded/0290.ppm -q:v 3 "$site/video/imperials-intro-poster.jpg"
+ffmpeg -y -i graded/0290.ppm -q:v 6 "$site/video/imperials-intro-poster.jpg"
 
 # closing image of the public pages and the preview picture for shared links
 ./rush still night night.ppm --w 2880 --h 1440 --spp 24

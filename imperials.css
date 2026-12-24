@@ -354,6 +354,8 @@ p { text-wrap: pretty; }
   .page-hero-photo img { position: static; height: auto; max-height: 90vw; }
 }
 @media (max-width: 760px) {
+  .league-video-controls { top: .75rem; right: .75rem; bottom: auto; } /* keeps the closing title clear */
+  .league-video-btn { width: 44px; height: 44px; }
   .hero-photo img { height: auto; min-height: 0; aspect-ratio: 1600 / 1960; }
   .hero-copy { position: relative; width: calc(100% - var(--gutter)); margin: -3.4rem 0 0 auto; padding: 1.6rem var(--gutter) .5rem 1.4rem; }
   .hero { background: var(--cloud); }
